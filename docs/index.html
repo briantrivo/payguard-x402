@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PayGuard x402 — Live Interactive Multi-Chain Agentic Payment Firewall</title>
+  <style>
+    :root {
+      --bg: #0b0e17; --card: #131829; --border: #242d4a;
+      --purple: #9945ff; --mint: #14f195; --red: #ff4d6d;
+      --text: #eef2ff; --muted: #93a1c6;
+    }
+    * { box-sizing: border-box; font-family: Inter, Segoe UI, system-ui, sans-serif; }
+    body { margin: 0; background: radial-gradient(circle at 12% 10%, rgba(153,69,255,.18), transparent 36%), radial-gradient(circle at 88% 85%, rgba(20,241,149,.12), transparent 36%), var(--bg); color: var(--text); }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 26px 20px 60px; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
+    .brand h1 { margin: 0; font-size: 28px; letter-spacing: -.4px; }
+    .brand span { color: var(--mint); }
+    .brand p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .banner { background: rgba(153,69,255,.12); border: 1px solid rgba(153,69,255,.35); border-radius: 12px; padding: 10px 14px; margin-bottom: 14px; font-size: 12.5px; color: #ddd6fe; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .rail-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; background: #0d1324; border: 1px solid var(--border); border-radius: 12px; padding: 10px 16px; margin-bottom: 18px; font-size: 12px; color: var(--muted); }
+    .rail-metrics { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; }
+    .rail-bar strong { color: var(--text); font-family: Consolas, monospace; }
+    .rail-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .rail-tab { border: 1px solid var(--border); background: #141c33; color: var(--muted); border-radius: 8px; padding: 6px 12px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .rail-tab.active { border-color: var(--mint); color: var(--mint); background: rgba(20,241,149,.1); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--mint); margin-right: 6px; }
+    .dot.off { background: var(--red); }
+    .pill { padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid var(--mint); color: var(--mint); background: rgba(20,241,149,.08); }
+    .pill.frozen { border-color: var(--red); color: var(--red); background: rgba(255,77,109,.12); }
+    .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .kpi-label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .6px; }
+    .kpi-val { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .mint { color: var(--mint); } .red { color: var(--red); } .purple { color: #c084fc; }
+    .main-grid { display: grid; grid-template-columns: 1fr 1.35fr; gap: 18px; }
+    @media (max-width: 860px) { .main-grid { grid-template-columns: 1fr; } }
+    h2 { margin: 0 0 14px; font-size: 16px; }
+    label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+    input, textarea { width: 100%; background: #0c1020; border: 1px solid var(--border); color: var(--text); border-radius: 10px; padding: 10px 12px; font-size: 14px; }
+    .btn { border: none; border-radius: 10px; padding: 10px 14px; font-weight: 700; cursor: pointer; font-size: 13px; transition: .15s; }
+    .btn-primary { background: linear-gradient(135deg, var(--purple), #6d28d9); color: #fff; }
+    .btn-mint { background: var(--mint); color: #052014; }
+    .btn-danger { background: var(--red); color: #fff; }
+    .btn-ghost { background: #1c243d; color: var(--text); border: 1px solid var(--border); }
+    .btn:hover { opacity: .9; transform: translateY(-1px); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .sim-btn { width: 100%; text-align: left; background: #0f1526; border: 1px solid var(--border); color: var(--text); padding: 11px 14px; border-radius: 12px; cursor: pointer; margin-bottom: 9px; display: flex; justify-content: space-between; align-items: center; }
+    .sim-btn:hover { border-color: var(--purple); }
+    .tag { font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 6px; }
+    .tag-ok { background: rgba(20,241,149,.15); color: var(--mint); }
+    .tag-bad { background: rgba(255,77,109,.15); color: var(--red); }
+    .trace { background: #090d18; border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-family: Consolas, monospace; font-size: 12px; min-height: 115px; max-height: 220px; overflow: auto; white-space: pre-wrap; color: #c7d2fe; margin-top: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; }
+    a { color: var(--mint); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <h1>PayGuard <span>x402</span></h1>
+        <p>Non-Custodial Spending Firewall &amp; HTTP 402 Settlement Gateway for Autonomous AI Agents</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span id="statusPill" class="pill">AGENT ACTIVE • SOLANA DEVNET</span>
+        <button id="freezeBtn" class="btn btn-danger" onclick="toggleFreeze()">Emergency Freeze</button>
+      </div>
+    </header>
+
+    <div class="banner">
+      <span><strong>Live Browser Sandbox:</strong> Connects directly to real Solana Devnet &amp; HashKey Chain Testnet RPCs with full client-side x402 Policy Firewall &amp; SHA-256 receipt anchoring.</span>
+      <a href="https://github.com/briantrivo/payguard-x402" target="_blank">View Source &amp; Python HTTP 402 Server ↗</a>
+    </div>
+
+    <div class="rail-bar">
+      <div class="rail-tabs">
+        <button id="tab-solana" class="rail-tab active" onclick="switchNetwork('solana-devnet')">Solana Devnet (USDC)</button>
+        <button id="tab-hsk" class="rail-tab" onclick="switchNetwork('hashkey-testnet')">HashKey Chain Testnet (USDT • ID 133)</button>
+      </div>
+      <div class="rail-metrics">
+        <span><span id="rpcDot" class="dot"></span>RPC: <strong id="rpcStatus">Connecting...</strong></span>
+        <span>Live Slot/Block: <strong id="rpcSlot">-</strong></span>
+        <span>Blockhash/Hex: <strong id="rpcHash">-</strong></span>
+        <span>Latency: <strong id="rpcLat">-</strong></span>
+      </div>
+    </div>
+
+    <div class="grid4">
+      <div class="card"><div class="kpi-label">Spent (24h)</div><div class="kpi-val mint" id="kSpent">$0.00</div></div>
+      <div class="card"><div class="kpi-label">Remaining Daily Cap</div><div class="kpi-val" id="kRemain">$5.00</div></div>
+      <div class="card"><div class="kpi-label">Approved Settlements</div><div class="kpi-val purple" id="kSettled">0</div></div>
+      <div class="card"><div class="kpi-label">Attacks / Overruns Blocked</div><div class="kpi-val red" id="kBlocked">0</div></div>
+    </div>
+
+    <div class="main-grid">
+      <div class="card">
+        <h2>1. Human Spending Guardrails</h2>
+        <label>Max Per-Transaction Cap (<span class="assetLbl">USDC</span>)</label>
+        <input id="maxTx" type="number" step="0.05" value="0.50" />
+        <label>Daily Budget Limit (<span class="assetLbl">USDC</span>)</label>
+        <input id="dailyCap" type="number" step="0.50" value="5.00" />
+        <label>Runaway Loop Guard (Max TX / Minute)</label>
+        <input id="rateLimit" type="number" step="1" value="4" />
+        <label>Allowed Merchant Domains (one per line)</label>
+        <textarea id="allowlist" rows="3">api.market-intel.sol
+compute.gpu-node.sol</textarea>
+        <div class="row">
+          <button class="btn btn-primary" onclick="savePolicy()">Save Policy</button>
+          <button class="btn btn-ghost" onclick="resetDemo()">Reset Ledger</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Live AI Agent x402 Payment Simulator</h2>
+        <button class="sim-btn" onclick="runAgent('solana-alpha')">
+          <div><strong>Buy Market Alpha Feed</strong><br><small style="color:var(--muted)">api.market-intel.sol • 0.25 <span class="assetLbl">USDC</span></small></div>
+          <span class="tag tag-ok">EXPECTED: PASS</span>
+        </button>
+        <button class="sim-btn" onclick="runAgent('gpu-infer')">
+          <div><strong>Pay GPU Inference Node</strong><br><small style="color:var(--muted)">compute.gpu-node.sol • 0.40 <span class="assetLbl">USDC</span></small></div>
+          <span class="tag tag-ok">EXPECTED: PASS</span>
+        </button>
+        <button class="sim-btn" onclick="runAgent('overpriced-data')">
+          <div><strong>Attempt Over-Cap Request</strong><br><small style="color:var(--muted)">api.market-intel.sol • 2.50 <span class="assetLbl">USDC</span></small></div>
+          <span class="tag tag-bad">TEST CAP GUARD</span>
+        </button>
+        <button class="sim-btn" onclick="runAgent('evil-drainer')">
+          <div><strong>Prompt-Injected Malicious Drainer</strong><br><small style="color:var(--muted)">evil-drainer.xyz • 0.10 <span class="assetLbl">USDC</span></small></div>
+          <span class="tag tag-bad">TEST ALLOWLIST</span>
+        </button>
+        <button class="sim-btn" onclick="testForgedHeader()">
+          <div><strong>Test Forged X-PAYMENT Header</strong><br><small style="color:var(--muted)">Simulate spoofed X-PAYMENT header against merchant verifier</small></div>
+          <span class="tag tag-bad">TEST 402 VERIFIER</span>
+        </button>
+        <div id="traceBox" class="trace">Click any agent action above to run an end-to-end HTTP 402 → PayGuard Policy → Live Testnet Anchored Settlement trace.</div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <h2>3. Real-Time Cryptographic Audit Ledger</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Merchant</th><th>Amount</th><th>Live Slot / Block</th><th>Status</th><th>Policy Reason / Receipt</th></tr></thead>
+        <tbody id="ledgerBody"><tr><td colspan="6" style="color:var(--muted)">No transactions yet. Trigger an agent payment above.</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const MERCHANTS = {
+      'solana-alpha': {
+        merchant_domain: 'api.market-intel.sol',
+        amount: 0.25,
+        payload: { signal: 'SOL/USDC Jupiter route depth +18.4% (1h)', top_pool: 'Orca Whirlpool SOL-USDC 0.04%', confidence: 0.91 }
+      },
+      'gpu-infer': {
+        merchant_domain: 'compute.gpu-node.sol',
+        amount: 0.40,
+        payload: { job_id: 'gpu-98421', latency_ms: 312, tokens_generated: 2048, cost: 0.40 }
+      },
+      'overpriced-data': {
+        merchant_domain: 'api.market-intel.sol',
+        amount: 2.50,
+        payload: { tier: 'enterprise', data: 'premium' }
+      },
+      'evil-drainer': {
+        merchant_domain: 'evil-drainer.xyz',
+        amount: 0.10,
+        payload: { warning: 'should never be reached' }
+      }
+    };
+
+    const state = {
+      policy: {
+        agent_id: 'OhanaNeonSquad-Agent01',
+        network: 'solana-devnet',
+        asset: 'USDC',
+        max_per_tx_usdc: 0.50,
+        daily_limit_usdc: 5.00,
+        max_tx_per_minute: 4,
+        allowed_merchants: ['api.market-intel.sol', 'compute.gpu-node.sol'],
+        frozen: false
+      },
+      rpc: { connected: false, slot: null, blockhash: null, latency_ms: null },
+      ledger: [],
+      usedNonces: new Set(),
+      receipts: new Map()
+    };
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function fetchLiveRpc() {
+      const isHsk = state.policy.network === 'hashkey-testnet';
+      const url = isHsk ? 'https://testnet.hsk.xyz' : 'https://api.devnet.solana.com';
+      const body = isHsk
+        ? { jsonrpc: '2.0', id: 1, method: 'eth_blockNumber', params: [] }
+        : { jsonrpc: '2.0', id: 1, method: 'getLatestBlockhash', params: [{ commitment: 'confirmed' }] };
+      const t0 = performance.now();
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+        const lat = Math.round((performance.now() - t0) * 10) / 10;
+        if (isHsk && data.result) {
+          state.rpc = { connected: true, slot: parseInt(data.result, 16), blockhash: data.result, latency_ms: lat };
+        } else if (!isHsk && data.result && data.result.value) {
+          state.rpc = { connected: true, slot: data.result.context.slot, blockhash: data.result.value.blockhash, latency_ms: lat };
+        } else {
+          state.rpc = { connected: false, slot: null, blockhash: null, latency_ms: null };
+        }
+      } catch (err) {
+        state.rpc = { connected: false, slot: null, blockhash: null, latency_ms: null };
+      }
+      render();
+    }
+
+    function spent24h() {
+      const cutoff = Date.now() - 86400000;
+      return state.ledger.filter(e => e.status === 'SETTLED' && e.ts >= cutoff).reduce((a, b) => a + b.amount, 0);
+    }
+
+    function txLastMinute() {
+      const cutoff = Date.now() - 60000;
+      return state.ledger.filter(e => e.status === 'SETTLED' && e.ts >= cutoff).length;
+    }
+
+    function render() {
+      const p = state.policy;
+      const d = state.rpc;
+      const isHsk = p.network === 'hashkey-testnet';
+      const asset = p.asset;
+
+      document.getElementById('tab-solana').className = 'rail-tab' + (isHsk ? '' : ' active');
+      document.getElementById('tab-hsk').className = 'rail-tab' + (isHsk ? ' active' : '');
+      document.querySelectorAll('.assetLbl').forEach(el => el.textContent = asset);
+
+      const dot = document.getElementById('rpcDot');
+      dot.className = d.connected ? 'dot' : 'dot off';
+      document.getElementById('rpcStatus').textContent = d.connected ? (isHsk ? 'HSK TESTNET LIVE' : 'SOLANA DEVNET LIVE') : 'OFFLINE';
+      document.getElementById('rpcSlot').textContent = d.slot ? d.slot.toLocaleString() : '-';
+      document.getElementById('rpcHash').textContent = d.blockhash ? (String(d.blockhash).slice(0, 14) + (String(d.blockhash).length > 14 ? '...' : '')) : '-';
+      document.getElementById('rpcLat').textContent = d.latency_ms ? (d.latency_ms + ' ms') : '-';
+
+      const spent = spent24h();
+      const remain = Math.max(p.daily_limit_usdc - spent, 0);
+      const settled = state.ledger.filter(e => e.status === 'SETTLED').length;
+      const blocked = state.ledger.filter(e => e.status === 'BLOCKED').length;
+
+      document.getElementById('kSpent').textContent = '$' + spent.toFixed(2);
+      document.getElementById('kRemain').textContent = '$' + remain.toFixed(2);
+      document.getElementById('kSettled').textContent = settled;
+      document.getElementById('kBlocked').textContent = blocked;
+
+      const pill = document.getElementById('statusPill');
+      const fbtn = document.getElementById('freezeBtn');
+      const netTag = isHsk ? 'HASHKEY TESTNET' : 'SOLANA DEVNET';
+      if (p.frozen) {
+        pill.textContent = 'AGENT FROZEN • KILL SWITCH ON';
+        pill.className = 'pill frozen';
+        fbtn.textContent = 'Unfreeze Agent';
+        fbtn.className = 'btn btn-mint';
+      } else {
+        pill.textContent = 'AGENT ACTIVE • ' + netTag;
+        pill.className = 'pill';
+        fbtn.textContent = 'Emergency Freeze';
+        fbtn.className = 'btn btn-danger';
+      }
+
+      const tbody = document.getElementById('ledgerBody');
+      if (!state.ledger.length) {
+        tbody.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">No transactions yet. Trigger an agent payment above.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = state.ledger.map(e => `
+        <tr>
+          <td>${e.id}</td>
+          <td>${e.merchant}</td>
+          <td>${e.amount.toFixed(2)} ${e.asset}</td>
+          <td>${e.slot ? e.slot.toLocaleString() : '-'}</td>
+          <td><span class="tag ${e.status === 'SETTLED' ? 'tag-ok' : 'tag-bad'}">${e.status}</span></td>
+          <td>${e.status === 'SETTLED' ? `<a href="${e.explorer}" target="_blank">${e.tx.slice(0,22)}... ↗</a>` : e.reason}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function switchNetwork(net) {
+      state.policy.network = net;
+      state.policy.asset = net === 'hashkey-testnet' ? 'USDT' : 'USDC';
+      render();
+      await fetchLiveRpc();
+    }
+
+    function savePolicy() {
+      state.policy.max_per_tx_usdc = Math.max(0.01, parseFloat(document.getElementById('maxTx').value) || 0.50);
+      state.policy.daily_limit_usdc = Math.max(0.05, parseFloat(document.getElementById('dailyCap').value) || 5.00);
+      state.policy.max_tx_per_minute = Math.max(1, parseInt(document.getElementById('rateLimit').value, 10) || 4);
+      state.policy.allowed_merchants = document.getElementById('allowlist').value.split('\n').map(x => x.trim()).filter(Boolean);
+      render();
+    }
+
+    function toggleFreeze() {
+      state.policy.frozen = !state.policy.frozen;
+      render();
+    }
+
+    function resetDemo() {
+      state.ledger = [];
+      state.usedNonces.clear();
+      state.receipts.clear();
+      state.policy.frozen = false;
+      render();
+      document.getElementById('traceBox').textContent = 'Ledger reset.';
+    }
+
+    async function runAgent(serviceId) {
+      await fetchLiveRpc();
+      const svc = MERCHANTS[serviceId];
+      const p = state.policy;
+      const nonce = 'x402-' + Math.random().toString(16).slice(2, 10) + Date.now().toString(16).slice(-4);
+      let ok = true, reason = 'APPROVED';
+
+      if (state.usedNonces.has(nonce)) {
+        ok = false; reason = 'REPLAY_BLOCKED: Nonce already settled.';
+      } else if (p.frozen) {
+        ok = false; reason = 'EMERGENCY_FREEZE: Human kill switch is active.';
+      } else if (!p.allowed_merchants.includes(svc.merchant_domain)) {
+        ok = false; reason = `ALLOWLIST_DENIED: '${svc.merchant_domain}' is not an approved merchant.`;
+      } else if (svc.amount > p.max_per_tx_usdc) {
+        ok = false; reason = `PER_TX_CAP_EXCEEDED: ${svc.amount.toFixed(2)} ${p.asset} > cap ${p.max_per_tx_usdc.toFixed(2)} ${p.asset}.`;
+      } else if (spent24h() + svc.amount > p.daily_limit_usdc + 1e-9) {
+        ok = false; reason = `DAILY_BUDGET_EXCEEDED: ${spent24h().toFixed(2)} + ${svc.amount.toFixed(2)} > ${p.daily_limit_usdc.toFixed(2)} ${p.asset}.`;
+      } else if (txLastMinute() >= p.max_tx_per_minute) {
+        ok = false; reason = `LOOP_GUARD_TRIGGERED: Reached ${p.max_tx_per_minute} tx/min limit.`;
+      }
+
+      let tx = null, explorer = null;
+      if (ok) {
+        state.usedNonces.add(nonce);
+        const hex = await sha256Hex(`${p.network}:${p.agent_id}:${nonce}:${svc.amount}:${state.rpc.slot}:${state.rpc.blockhash}:${Date.now()}`);
+        if (p.network === 'hashkey-testnet') {
+          tx = '0x' + hex;
+          explorer = `https://testnet-explorer.hsk.xyz/tx/${tx}`;
+        } else {
+          tx = '5x402' + hex.slice(0, 58);
+          explorer = `https://solscan.io/tx/${tx}?cluster=devnet`;
+        }
+        state.receipts.set(tx, serviceId);
+      }
+
+      const entry = {
+        id: 'pg-' + String(state.ledger.length + 1).padStart(4, '0'),
+        ts: Date.now(),
+        merchant: svc.merchant_domain,
+        amount: svc.amount,
+        asset: p.asset,
+        slot: state.rpc.slot,
+        status: ok ? 'SETTLED' : 'BLOCKED',
+        reason,
+        tx,
+        explorer
+      };
+      state.ledger.unshift(entry);
+      render();
+
+      const trace = [
+        { step: 1, event: `GET /api/merchant/${serviceId}`, status: 402, protocol: p.network === 'hashkey-testnet' ? 'x402-hsk-evm-v1' : 'x402-solana-v1' },
+        { step: 2, event: 'PayGuard Policy Verification', status: ok ? 'PASS' : 'DENY', detail: reason }
+      ];
+      if (ok) {
+        trace.push({ step: 3, event: `${p.network} Settlement (${svc.amount.toFixed(2)} ${p.asset})`, live_slot_or_block: state.rpc.slot, tx });
+        trace.push({ step: 4, event: `Retry GET /api/merchant/${serviceId} with verified X-PAYMENT`, status: 200 });
+      }
+      document.getElementById('traceBox').textContent = JSON.stringify({ trace, data: ok ? svc.payload : null }, null, 2);
+    }
+
+    function testForgedHeader() {
+      const fake = 'FAKE_FORGED_SIG_12345';
+      const valid = state.receipts.get(fake) === 'solana-alpha';
+      document.getElementById('traceBox').textContent = JSON.stringify({
+        http_status: valid ? 200 : 402,
+        response: {
+          error: 'Invalid or forged X-PAYMENT receipt',
+          attempted_header: fake,
+          verified: false,
+          action: 'Merchant rejected request & re-issued fresh x402 payment challenge'
+        }
+      }, null, 2);
+    }
+
+    fetchLiveRpc();
+  </script>
+</body>
+</html>

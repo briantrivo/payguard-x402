@@ -1,11 +1,13 @@
 # PayGuard x402 — Non-Custodial Spending Firewall & HTTP 402 Settlement Gateway for AI Agents
 
 **Live Interactive Demo (GitHub Pages):** `https://briantrivo.github.io/payguard-x402/`  
+**Demo Video (1080p Walkthrough):** `https://youtu.be/ITiu1AUQoq8`  
+**DoraHacks BUIDL:** `https://dorahacks.io/build/52384`  
 **Supported Live Testnet Rails:**
-- **Solana Devnet** (`https://api.devnet.solana.com` • USDC • `x402-solana-v1`)
 - **HashKey Chain Testnet** (`https://testnet.hsk.xyz` • Chain ID `133` • USDT • `x402-hsk-evm-v1`)
+- **Solana Devnet** (`https://api.devnet.solana.com` • USDC • `x402-solana-v1`)
 
-Built for **Agentic Payments & A2A Settlement** across the **Solana Hackathon (Dec 2026)**, **HashKey Chain Horizon Hackathon (DoraHacks)**, and **Zyrelyx Global AI Hackathon (Devpost)**.
+Built for **HSK Chain Horizon Hackathon · Seoul (`Agent Payments & A2A Settlement`)** and **Solana Agentic Payments (`x402`)**.
 
 ---
 

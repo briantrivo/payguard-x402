@@ -3,7 +3,8 @@
 **Author / Team:** Brian Vo (`OhanaNeonSquad`)  
 **GitHub Repository:** `https://github.com/briantrivo/payguard-x402`  
 **Live Interactive Demo (GitHub Pages):** `https://briantrivo.github.io/payguard-x402/`  
-**Demo Video (Local Render):** `demo/payguard_x402_demo_1080p.mp4` (upload to YouTube Unlisted or Loom for submission forms)
+**Demo Video (YouTube 1080p):** `https://youtu.be/ITiu1AUQoq8` (`demo/payguard_x402_demo_1080p.mp4`)  
+**DoraHacks BUIDL:** `https://dorahacks.io/build/52384`
 
 ---
 

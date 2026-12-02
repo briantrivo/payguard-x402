@@ -13,13 +13,22 @@ import sys
 import urllib.error
 import urllib.request
 from typing import Any
+from urllib.parse import urlparse
+
+
+def _open_request(req: urllib.request.Request, timeout: float = 10):
+    host = (urlparse(req.full_url).hostname or "").lower()
+    if host in ("127.0.0.1", "localhost", "::1"):
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        return opener.open(req, timeout=timeout)
+    return urllib.request.urlopen(req, timeout=timeout)
 
 
 def fetch_x402_resource(base_url: str, service_id: str) -> dict[str, Any]:
     merchant_url = f"{base_url.rstrip('/')}/api/merchant/{service_id}"
     req = urllib.request.Request(merchant_url, method="GET")
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with _open_request(req, timeout=10) as resp:
             return {"status": resp.status, "data": json.loads(resp.read().decode("utf-8"))}
     except urllib.error.HTTPError as e:
         if e.code != 402:
@@ -35,7 +44,7 @@ def fetch_x402_resource(base_url: str, service_id: str) -> dict[str, Any]:
         headers={"Content-Type": "application/json"},
         method="POST",
     )
-    with urllib.request.urlopen(pay_req, timeout=10) as resp:
+    with _open_request(pay_req, timeout=10) as resp:
         settlement = json.loads(resp.read().decode("utf-8"))
 
     if not settlement.get("approved"):
@@ -53,7 +62,7 @@ def fetch_x402_resource(base_url: str, service_id: str) -> dict[str, Any]:
         headers={"X-PAYMENT": tx_sig},
         method="GET",
     )
-    with urllib.request.urlopen(retry_req, timeout=10) as resp:
+    with _open_request(retry_req, timeout=10) as resp:
         return {
             "status": resp.status,
             "approved": True,

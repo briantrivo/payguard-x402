@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
 
-from agent_x402_client import fetch_x402_resource  # noqa: E402
+from agent_x402_client import _open_request, fetch_x402_resource  # noqa: E402
 from server import PayGuardState, create_server  # noqa: E402
 
 
@@ -88,7 +88,7 @@ class TestPayGuardLiveHTTP(unittest.TestCase):
             method="GET",
         )
         with self.assertRaises(urllib.error.HTTPError) as ctx:
-            urllib.request.urlopen(req, timeout=5)
+            _open_request(req, timeout=5)
         self.assertEqual(ctx.exception.code, 402)
         body = json.loads(ctx.exception.read().decode("utf-8"))
         self.assertIn("Invalid or forged", body["error"])
@@ -111,7 +111,7 @@ class TestPayGuardLiveHTTP(unittest.TestCase):
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=5) as resp:
+        with _open_request(req, timeout=5) as resp:
             snap = json.loads(resp.read().decode("utf-8"))
         self.assertEqual(snap["policy"]["network"], "hashkey-testnet")
         self.assertEqual(snap["policy"]["asset"], "USDT")
@@ -122,7 +122,7 @@ class TestPayGuardLiveHTTP(unittest.TestCase):
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(exec_req, timeout=5) as resp:
+        with _open_request(exec_req, timeout=5) as resp:
             res = json.loads(resp.read().decode("utf-8"))
         self.assertTrue(res["approved"])
         self.assertEqual(res["challenge"]["protocol"], "x402-hsk-evm-v1")
